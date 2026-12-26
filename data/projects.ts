@@ -7,6 +7,7 @@ export type Project = {
   description: string;
   features: string[];
   tech: string[];
+  preview?: { src: string; alt: string };
   githubUrl?: string;
   liveUrl?: string;
   isPrivate?: boolean;
@@ -14,30 +15,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Control",
-    category: "Product",
+    name: "CynSeat",
+    preview: {
+      src: "/img/seat.jpg",
+      alt: "CynSeat event storefront and organizer registration",
+    },
+    category: "Community",
     description:
-      "Invite-only personal life-management app — todos, goals, budget, health, journal, food, exercise, religious practice, career, networking, and cross-area reports. Cloud PostgreSQL so it works on Mac, desktop, and iPhone.",
+      "Free ticketing for NGOs and event organizers. Organizers draw seating plans, price each section and check guests in by QR code. A concert in Vantaa is one example of a paid event listed on CynSeat.",
     features: [
-      "Single-use, expiring invite links",
-      "Each user switches modules on and off",
-      "Budget with bank CSV import",
-      "Health and migraine diary, journal, food logging, and meal planning",
-      "Workout history, training consistency, strength records, and body-weight trends",
-      "Daily contact queue with per-person check-in intervals, follow-ups, and snoozing",
-      "Time slots, category filters, and drag-and-drop task ordering",
-      "Reports with date ranges, period comparisons, and trend charts",
+      "Guided event setup with ticket previews",
+      "Supporter tickets let buyers choose an amount above the organizer’s minimum",
+      "Named complimentary crew passes with printable QR codes",
+      "Event-specific percentage discounts for reserved seats and general admission",
+      "General admission, reserved seats, and age-group fares",
+      "QR and PDF tickets, door check-in, and attendee exports",
+      "English, Finnish, and Turkish localization",
     ],
     tech: [
       "Next.js",
       "TypeScript",
-      "Prisma",
       "PostgreSQL",
-      "NextAuth",
-      "Tailwind CSS",
+      "Drizzle",
+      "Better Auth",
+      "Stripe",
     ],
-    githubUrl: "https://github.com/Cynfinitely/Control",
-    liveUrl: "https://control-two-psi.vercel.app",
+    githubUrl: "https://github.com/Cynfinitely/cynseat",
+    liveUrl: "https://cynseat.com",
   },
   {
     name: "Engoryx",
@@ -62,28 +66,68 @@ export const projects: Project[] = [
     isPrivate: true,
   },
   {
-    name: "CynSeat",
-    category: "Community",
+    name: "Exilewise",
+    preview: {
+      src: "/img/exile.jpg",
+      alt: "Exilewise homepage with the game selector and build planner",
+    },
+    category: "Game",
     description:
-      "Free ticketing for NGOs and event organizers. The original storefront served 200+ users and NGOs. Organizers can now publish events, price seats, and manage admission across venues.",
+      "Free tools and guides for Path of Exile 1 and 2. Compare your current build with a target and generate a prompt for an upgrade plan.",
     features: [
-      "Guided event setup with ticket previews",
-      "Named complimentary crew passes with printable QR codes",
-      "Event-specific percentage discounts for reserved seats and general admission",
-      "General admission, reserved seats, and age-group fares",
-      "QR and PDF tickets, door check-in, and attendee exports",
-      "English, Finnish, and Turkish localization",
+      "Item modifiers, live material prices and a reforging reference",
+      "Import two Path of Building codes to compare equipment and upgrades",
+      "PoE 1 Covens viscera tools and a Temple of Atzoatl farming guide",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "SQLite", "Drizzle"],
+    githubUrl: "https://github.com/Cynfinitely/exilewise",
+    liveUrl: "https://exilewise.com",
+  },
+  {
+    name: "EchoScribe",
+    preview: {
+      src: "/img/echo.jpg",
+      alt: "EchoScribe upload, transcription and subtitle export controls",
+    },
+    category: "Utility",
+    description:
+      "Transcribe a recording with Whisper, review the transcript, then export text, SRT or WebVTT subtitles, or JSON.",
+    features: [
+      "Browser uploads for both audio and video, including MP3",
+      "Language choices matched to the selected Whisper model",
+      "Temporary downloads expire automatically on the hosted demo",
+      "Queued transcription jobs with upload size checks and a persistent model cache in Docker",
+    ],
+    tech: ["Python", "FastAPI", "OpenAI Whisper", "Docker"],
+    githubUrl: "https://github.com/Cynfinitely/EchoScribe",
+    liveUrl: "https://huggingface.co/spaces/Cynfinitely/EchoScribe",
+  },
+  {
+    name: "Control",
+    category: "Product",
+    description:
+      "Invite-only personal life-management app — todos, goals, budget, health, journal, food, exercise, religious practice, career, networking, and cross-area reports. Cloud PostgreSQL so it works on Mac, desktop, and iPhone.",
+    features: [
+      "Recurring weekday plans with date overrides and Normal, Busy and Recovery modes",
+      "Discord reminders scheduled in the user’s time zone and weekly progress reviews",
+      "Each user switches modules on and off",
+      "Budget with bank CSV import",
+      "Health and migraine diary, journal, food logging, and meal planning",
+      "Workout history, training consistency, strength records, and body-weight trends",
+      "Daily contact queue with per-person check-in intervals, follow-ups, and snoozing",
+      "Time slots, category filters, and drag-and-drop task ordering",
+      "Reports with date ranges, period comparisons, and trend charts",
     ],
     tech: [
       "Next.js",
       "TypeScript",
+      "Prisma",
       "PostgreSQL",
-      "Drizzle",
-      "Better Auth",
-      "Stripe",
+      "NextAuth",
+      "Tailwind CSS",
     ],
-    githubUrl: "https://github.com/Cynfinitely/cynseat",
-    liveUrl: "https://cynseat.vercel.app",
+    githubUrl: "https://github.com/Cynfinitely/Control",
+    liveUrl: "https://control-two-psi.vercel.app",
   },
   {
     name: "Rüyamda",
@@ -122,20 +166,6 @@ export const projects: Project[] = [
     liveUrl: "https://www.mts-sicherheit.com",
   },
   {
-    name: "Exilewise",
-    category: "Game",
-    description:
-      "Free tools and guides for Path of Exile 1 and 2. The PoE 2 crafting planner compares ways to make an item and estimates what each route will cost.",
-    features: [
-      "Crafting simulations with cost estimates, success rates, and shopping lists",
-      "Import an item or Path of Building code and re-price saved plans",
-      "PoE 1 Covens viscera tools and a Temple of Atzoatl farming guide",
-    ],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "SQLite", "Drizzle"],
-    githubUrl: "https://github.com/Cynfinitely/exilewise",
-    liveUrl: "https://exilewise.com",
-  },
-  {
     name: "Gloamflux",
     category: "Game",
     description:
@@ -147,21 +177,6 @@ export const projects: Project[] = [
     ],
     tech: ["Godot 4", "GDScript"],
     isPrivate: true,
-  },
-  {
-    name: "EchoScribe",
-    category: "Utility",
-    description:
-      "Transcribe an audio or video recording once with Whisper, then download plain text, timestamped subtitles, or structured JSON.",
-    features: [
-      "Browser uploads for both audio and video, including MP3",
-      "Language choices matched to the selected Whisper model",
-      "Temporary downloads expire automatically on the hosted demo",
-      "Queued transcription jobs with upload size checks and a persistent model cache in Docker",
-    ],
-    tech: ["Python", "FastAPI", "OpenAI Whisper", "Docker"],
-    githubUrl: "https://github.com/Cynfinitely/EchoScribe",
-    liveUrl: "https://huggingface.co/spaces/Cynfinitely/EchoScribe",
   },
   {
     name: "AquiReminder",
